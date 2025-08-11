@@ -15,29 +15,29 @@ import { MockDataService } from './mock-data.service';
   providedIn: 'root',
 })
 export class CurrencyService {
-  private mockDataService = inject(MockDataService);
+  private _mockDataService = inject(MockDataService);
 
-  private currentRateSubject = new BehaviorSubject<CurrencyRate>(
-    this.mockDataService.getCurrentRate()
+  private _currentRateSubject = new BehaviorSubject<CurrencyRate>(
+    this._mockDataService.getCurrentRate()
   );
-  private transactionsSubject = new BehaviorSubject<Transaction[]>(
-    this.mockDataService.generateMockTransactions()
+  private _transactionsSubject = new BehaviorSubject<Transaction[]>(
+    this._mockDataService.generateMockTransactions()
   );
-  private loadingSubject = new BehaviorSubject<boolean>(false);
+  private _loadingSubject = new BehaviorSubject<boolean>(false);
 
-  public currentRate$ = this.currentRateSubject
+  public currentRate$ = this._currentRateSubject
     .asObservable()
     .pipe(shareReplay(1));
 
-  public loading$ = this.loadingSubject.asObservable();
+  public loading$ = this._loadingSubject.asObservable();
 
   updateRate(newRate: number): Observable<CurrencyRate> {
-    this.loadingSubject.next(true);
+    this._loadingSubject.next(true);
 
     return new Observable((observer) => {
       setTimeout(() => {
         if (newRate <= 0) {
-          this.loadingSubject.next(false);
+          this._loadingSubject.next(false);
           observer.error('Taxa deve ser maior que zero');
           return;
         }
@@ -50,8 +50,8 @@ export class CurrencyService {
           lastUpdated: new Date(),
         };
 
-        this.currentRateSubject.next(updatedRate);
-        this.loadingSubject.next(false);
+        this._currentRateSubject.next(updatedRate);
+        this._loadingSubject.next(false);
         observer.next(updatedRate);
         observer.complete();
       }, 1000);
@@ -59,11 +59,11 @@ export class CurrencyService {
   }
 
   convertCurrency(request: ConversionRequest): Observable<ConversionResult> {
-    this.loadingSubject.next(true);
+    this._loadingSubject.next(true);
 
     return new Observable((observer) => {
       setTimeout(() => {
-        const currentRate = this.currentRateSubject.value.rate;
+        const currentRate = this._currentRateSubject.value.rate;
         let convertedAmount: number;
 
         if (
@@ -77,7 +77,7 @@ export class CurrencyService {
         ) {
           convertedAmount = request.amount / currentRate;
         } else {
-          this.loadingSubject.next(false);
+          this._loadingSubject.next(false);
           observer.error('Conversão inválida');
           return;
         }
@@ -85,7 +85,7 @@ export class CurrencyService {
         // Verificar se o resultado seria 0 após arredondamento
         const roundedAmount = Math.round(convertedAmount * 100) / 100;
         if (roundedAmount === 0) {
-          this.loadingSubject.next(false);
+          this._loadingSubject.next(false);
           observer.error(
             'O valor informado é muito pequeno e resultaria em 0,00 após a conversão'
           );
@@ -110,10 +110,10 @@ export class CurrencyService {
           timestamp: new Date(),
         };
 
-        const currentTransactions = this.transactionsSubject.value;
-        this.transactionsSubject.next([transaction, ...currentTransactions]);
+        const currentTransactions = this._transactionsSubject.value;
+        this._transactionsSubject.next([transaction, ...currentTransactions]);
 
-        this.loadingSubject.next(false);
+        this._loadingSubject.next(false);
         observer.next(result);
         observer.complete();
       }, 2000);
@@ -127,10 +127,10 @@ export class CurrencyService {
     transactions: Transaction[];
     pagination: PaginationOptions;
   }> {
-    this.loadingSubject.next(true);
+    this._loadingSubject.next(true);
     return new Observable((observer) => {
       setTimeout(() => {
-        let filteredTransactions = [...this.transactionsSubject.value];
+        let filteredTransactions = [...this._transactionsSubject.value];
         if (filters) {
           if (filters.fromCurrency) {
             filteredTransactions = filteredTransactions.filter(
@@ -188,7 +188,7 @@ export class CurrencyService {
           },
         };
 
-        this.loadingSubject.next(false);
+        this._loadingSubject.next(false);
         observer.next(result);
         observer.complete();
       }, 500);

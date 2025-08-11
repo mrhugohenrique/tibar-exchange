@@ -6,14 +6,14 @@ import { MOCK_TRANSACTIONS } from '../data/database';
   providedIn: 'root',
 })
 export class MockDataService {
-  private readonly INITIAL_RATE = 2.5; // 1 Ouro Real = 2.5 Tibares
+  private readonly _INITIAL_RATE = 2.5; // 1 Ouro Real = 2.5 Tibares
 
   getCurrentRate(): CurrencyRate {
     return {
       id: 'current-rate',
       fromCurrency: Currency.OURO_REAL,
       toCurrency: Currency.TIBAR,
-      rate: this.INITIAL_RATE,
+      rate: this._INITIAL_RATE,
       lastUpdated: new Date(),
     };
   }
