@@ -14,14 +14,11 @@ import { ToastrService } from 'ngx-toastr';
 import { DialogRef } from '@angular/cdk/dialog';
 import { CurrencyService } from '../../../services/currency.service';
 import { CurrencyRate } from '../../../models/currency.model';
+import { formatDateTime } from '../../../utils/data.utils';
 
 @Component({
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-  ],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './update-rate-modal.component.html',
 })
 export class UpdateRateModalComponent implements OnInit, OnDestroy {
@@ -31,6 +28,7 @@ export class UpdateRateModalComponent implements OnInit, OnDestroy {
   private readonly _currencyService = inject(CurrencyService);
   private readonly _toastr = inject(ToastrService);
   private readonly _dialogRef = inject(DialogRef);
+  formatDateTime = formatDateTime;
 
   currentRate!: CurrencyRate;
   rateForm!: FormGroup<{ newRate: FormControl<number | null> }>;
@@ -71,7 +69,9 @@ export class UpdateRateModalComponent implements OnInit, OnDestroy {
             this._toastr.success('Taxa atualizada com sucesso');
           }),
           catchError((error) => {
-            this._toastr.error('Erro ao atualizar a taxa. Tente novamente mais tarde.');
+            this._toastr.error(
+              'Erro ao atualizar a taxa. Tente novamente mais tarde.'
+            );
             return [];
           })
         )
@@ -81,7 +81,6 @@ export class UpdateRateModalComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Restante do código...
   validateAmountInput(event: Event, control: FormControl<number | null>) {
     const inputElement = event.target as HTMLInputElement;
     let value = inputElement.value;
@@ -108,18 +107,6 @@ export class UpdateRateModalComponent implements OnInit, OnDestroy {
   handleClose(updated: boolean) {
     this._dialogRef.close(updated);
   }
-
-  formatDate(date: Date | undefined): string {
-    if (!date) return 'N/A';
-    return new Intl.DateTimeFormat('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(date);
-  }
-
   ngOnDestroy() {
     this._destroy$.next();
     this._destroy$.complete();

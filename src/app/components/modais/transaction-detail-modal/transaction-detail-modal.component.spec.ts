@@ -61,13 +61,13 @@ describe('TransactionDetailModalComponent', () => {
 
     it('should: format date correctly', () => {
       const date = new Date('2025-08-15T10:30:00');
-      const formatted = component.formatDate(date);
+      const formatted = component.formatDateTime(date);
       expect(formatted).toContain('15/08/2025');
       expect(formatted).toContain('10:30');
     });
 
     it('should: handle undefined date', () => {
-      const formatted = component.formatDate(undefined);
+      const formatted = component.formatDateTime(undefined);
       expect(formatted).toBe('N/A');
     });
 

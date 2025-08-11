@@ -21,6 +21,7 @@ import {
 import { TransactionInterface } from './transaction-history.interface';
 import { Dialog } from '@angular/cdk/dialog';
 import { ToastrService } from 'ngx-toastr';
+import { formatDateTime } from '../../utils/data.utils';
 
 @Component({
   selector: 'app-transaction-history',
@@ -38,6 +39,8 @@ export class TransactionHistoryComponent implements OnInit, OnDestroy {
   private readonly _mockDataService = inject(MockDataService);
   private readonly _toastr = inject(ToastrService);
   private readonly _dialog = inject(Dialog);
+
+  formatDateTime = formatDateTime;
 
   private readonly _destroy$ = new Subject<void>();
 
@@ -259,16 +262,6 @@ export class TransactionHistoryComponent implements OnInit, OnDestroy {
       maxWidth: '90vw',
       disableClose: true,
     });
-  }
-
-  formatDate(date: Date): string {
-    return new Intl.DateTimeFormat('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(date);
   }
 
   getCurrencyName(currency: Currency): string {
