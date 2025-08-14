@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { HeaderComponent } from './components/header/header.component';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
-import { LoadingComponent } from './components/loading/loading.component';
+import { HeaderComponent } from '@components/header/header.component';
+import { LoadingComponent } from '@components/loading/loading.component';
 
 @Component({
   selector: 'app-root',

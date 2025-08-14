@@ -1,0 +1,100 @@
+<div class="bg-white rounded-xl card-shadow p-8">
+  <div
+    class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4"
+  >
+    <div>
+      <h2 class="text-xl md:text-2xl font-bold text-gray-800">
+        Histórico de Transações
+      </h2>
+      <p class="text-gray-600 text-sm md:text-base">
+        Visualize e filtre todas as transações realizadas
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-gray-50 p-6 rounded-lg mb-6">
+    <div class="flex flex-wrap gap-4 items-end">
+      <div class="w-full sm:w-auto flex-1 min-w-[200px]">
+        <label
+          for="dateFrom"
+          class="block text-sm font-medium text-gray-800 mb-2"
+          >Data de Início</label
+        >
+        <input
+          id="dateFrom"
+          type="date"
+          [formControl]="filterForm.controls.dateFrom"
+          class="input-field w-full"
+        />
+      </div>
+
+      <div class="w-full sm:w-auto flex-1 min-w-[200px]">
+        <label for="dateTo" class="block text-sm font-medium text-gray-800 mb-2"
+          >Data de Fim</label
+        >
+        <input
+          id="dateTo"
+          type="date"
+          [formControl]="filterForm.controls.dateTo"
+          class="input-field w-full"
+        />
+      </div>
+
+      <div class="flex-1 min-w-[300px]">
+        <div class="flex gap-4">
+          <div class="flex-1">
+            <label
+              for="minAmount"
+              class="block text-sm font-medium text-gray-800 mb-2"
+              >Valor Mínimo</label
+            >
+            <input
+              id="minAmount"
+              type="text"
+              [formControl]="filterForm.controls.minAmount"
+              class="input-field w-full"
+              placeholder="0.00"
+              maxlength="10"
+              NumericDecimal
+            />
+          </div>
+          <div class="flex-1">
+            <label
+              for="maxAmount"
+              class="block text-sm font-medium text-gray-800 mb-2"
+              >Valor Máximo</label
+            >
+            <input
+              id="maxAmount"
+              type="text"
+              [formControl]="filterForm.controls.maxAmount"
+              class="input-field w-full"
+              placeholder="1000.00"
+              maxlength="10"
+              NumericDecimal
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-4 sm:mt-0">
+        <button
+          type="button"
+          (click)="handleClearFilters()"
+          class="px-4 py-2 text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-lg transition-colors"
+        >
+          Limpar Filtros
+        </button>
+        <button type="button" (click)="handleFilters()" class="btn-primary">
+          Aplicar Filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-paginated-table
+    [config]="tableConfig()"
+    (pageChange)="handlePageChange($event)"
+    (rowClick)="openTransactionDetail($event)"
+  />
+</div>

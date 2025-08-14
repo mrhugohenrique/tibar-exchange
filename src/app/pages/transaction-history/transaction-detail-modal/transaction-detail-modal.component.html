@@ -28,7 +28,7 @@
       <div class="flex items-center justify-center gap-4">
         <div class="text-center">
           <div class="text-xs text-gray-400 mb-1">
-            {{ getCurrencyName(transaction?.fromCurrency || 1) }}
+            {{ transaction?.fromCurrency | formatCurrencyName }}
           </div>
           <div class="text-xl font-bold text-gray-800">
             {{ transaction?.fromAmount | number : "1.2-2" : "pt-BR" }}
@@ -43,7 +43,7 @@
 
         <div class="text-center">
           <div class="text-xs text-gray-400 mb-1">
-            {{ getCurrencyName(transaction?.toCurrency || 2) }}
+            {{ transaction?.toCurrency | formatCurrencyName }}
           </div>
           <div class="text-xl font-bold text-green-600">
             {{ transaction?.toAmount | number : "1.2-2" : "pt-BR" }}
@@ -82,7 +82,8 @@
             <span class="text-gray-700 font-medium">Data e Hora:</span>
           </div>
           <span class="font-bold text-gray-900">
-            {{ formatDateTime(transaction?.timestamp) }}
+            {{ transaction?.timestamp | date : "dd/MM/yyyy HH:mm" }}
+
           </span>
         </div>
       </div>

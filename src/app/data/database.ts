@@ -1,4 +1,4 @@
-import { Currency, Transaction } from '../models/currency.model';
+import { Currency, Transaction } from '@models/currency.model';
 
 export const MOCK_TRANSACTIONS: Transaction[] = [
   {
@@ -8,7 +8,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 100.00,
     toAmount: 250.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-15T10:30:00'),
+    timestamp: '2025-08-14T10:30:00',
   },
   {
     id: 'TXN-0002',
@@ -17,7 +17,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 500.00,
     toAmount: 200.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-15T14:45:00'),
+    timestamp: '2025-07-15T14:45:00',
   },
   {
     id: 'TXN-0003',
@@ -26,7 +26,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 75.50,
     toAmount: 188.75,
     rate: 2.5,
-    timestamp: new Date('2025-07-16T09:15:00'),
+    timestamp: '2025-07-16T09:15:00',
   },
   {
     id: 'TXN-0004',
@@ -35,7 +35,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 1000.00,
     toAmount: 400.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-16T16:20:00'),
+    timestamp: '2025-07-16T16:20:00',
   },
   {
     id: 'TXN-0005',
@@ -44,7 +44,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 250.00,
     toAmount: 625.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-17T11:00:00'),
+    timestamp: '2025-07-17T11:00:00',
   },
   {
     id: 'TXN-0006',
@@ -53,7 +53,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 750.00,
     toAmount: 300.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-17T15:30:00'),
+    timestamp: '2025-07-17T15:30:00',
   },
   {
     id: 'TXN-0007',
@@ -62,7 +62,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 150.25,
     toAmount: 375.63,
     rate: 2.5,
-    timestamp: new Date('2025-07-18T08:45:00'),
+    timestamp: '2025-07-18T08:45:00',
   },
   {
     id: 'TXN-0008',
@@ -71,7 +71,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 300.00,
     toAmount: 120.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-18T13:10:00'),
+    timestamp: '2025-07-18T13:10:00',
   },
   {
     id: 'TXN-0009',
@@ -80,7 +80,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 500.00,
     toAmount: 1250.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-19T10:20:00'),
+    timestamp: '2025-07-19T10:20:00',
   },
   {
     id: 'TXN-0010',
@@ -89,7 +89,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 2000.00,
     toAmount: 800.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-19T17:00:00'),
+    timestamp: '2025-07-19T17:00:00',
   },
   {
     id: 'TXN-0011',
@@ -98,7 +98,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 80.00,
     toAmount: 200.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-20T09:30:00'),
+    timestamp: '2025-07-20T09:30:00',
   },
   {
     id: 'TXN-0012',
@@ -107,7 +107,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 450.00,
     toAmount: 180.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-20T14:15:00'),
+    timestamp: '2025-07-20T14:15:00',
   },
   {
     id: 'TXN-0013',
@@ -116,7 +116,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 320.75,
     toAmount: 801.88,
     rate: 2.5,
-    timestamp: new Date('2025-07-21T11:45:00'),
+    timestamp: '2025-07-21T11:45:00',
   },
   {
     id: 'TXN-0014',
@@ -125,7 +125,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 600.00,
     toAmount: 240.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-21T16:30:00'),
+    timestamp: '2025-07-21T16:30:00',
   },
   {
     id: 'TXN-0015',
@@ -134,7 +134,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 125.50,
     toAmount: 313.75,
     rate: 2.5,
-    timestamp: new Date('2025-07-22T08:00:00'),
+    timestamp: '2025-07-22T08:00:00',
   },
   {
     id: 'TXN-0016',
@@ -143,7 +143,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 850.00,
     toAmount: 340.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-22T12:20:00'),
+    timestamp: '2025-07-22T12:20:00',
   },
   {
     id: 'TXN-0017',
@@ -152,7 +152,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 200.00,
     toAmount: 500.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-23T10:10:00'),
+    timestamp: '2025-07-23T10:10:00',
   },
   {
     id: 'TXN-0018',
@@ -161,7 +161,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 1200.00,
     toAmount: 480.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-23T15:45:00'),
+    timestamp: '2025-07-23T15:45:00',
   },
   {
     id: 'TXN-0019',
@@ -170,7 +170,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 90.25,
     toAmount: 225.63,
     rate: 2.5,
-    timestamp: new Date('2025-07-24T09:00:00'),
+    timestamp: '2025-07-24T09:00:00',
   },
   {
     id: 'TXN-0020',
@@ -179,7 +179,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 400.00,
     toAmount: 160.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-24T13:30:00'),
+    timestamp: '2025-07-24T13:30:00',
   },
   {
     id: 'TXN-0021',
@@ -188,7 +188,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 175.00,
     toAmount: 437.50,
     rate: 2.5,
-    timestamp: new Date('2025-07-25T11:15:00'),
+    timestamp: '2025-07-25T11:15:00',
   },
   {
     id: 'TXN-0022',
@@ -197,7 +197,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 950.00,
     toAmount: 380.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-25T16:00:00'),
+    timestamp: '2025-07-25T16:00:00',
   },
   {
     id: 'TXN-0023',
@@ -206,7 +206,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 300.50,
     toAmount: 751.25,
     rate: 2.5,
-    timestamp: new Date('2025-07-26T08:30:00'),
+    timestamp: '2025-07-26T08:30:00',
   },
   {
     id: 'TXN-0024',
@@ -215,7 +215,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 650.00,
     toAmount: 260.00,
     rate: 2.5,
-    timestamp: new Date('2025-07-26T14:45:00'),
+    timestamp: '2025-07-26T14:45:00',
   },
   {
     id: 'TXN-0025',
@@ -224,6 +224,6 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     fromAmount: 110.75,
     toAmount: 276.88,
     rate: 2.5,
-    timestamp: new Date('2025-07-27T10:00:00'),
+    timestamp: '2025-07-27T10:00:00',
   }
 ];

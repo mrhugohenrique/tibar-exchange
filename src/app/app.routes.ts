@@ -10,14 +10,18 @@ export const routes: Routes = [
     path: 'conversao',
     loadComponent: () =>
       import(
-        '../app/components/currency-converter/currency-converter.component'
+        '@pages/currency-converter/currency-converter.component'
       ).then((m) => m.CurrencyConverterComponent),
   },
   {
     path: 'relatorios',
     loadComponent: () =>
       import(
-        '../app/components/transaction-history/transaction-history.component'
+        '@pages/transaction-history/transaction-history.component'
       ).then((m) => m.TransactionHistoryComponent),
+  },
+  {
+    path: '**',
+    redirectTo: '/conversao',
   },
 ];

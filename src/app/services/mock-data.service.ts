@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Currency, CurrencyRate, Transaction } from '../models/currency.model';
+import { CurrencyRate, Transaction } from '@models/currency.model';
 import { MOCK_TRANSACTIONS } from '../data/database';
 
 @Injectable({
@@ -10,26 +10,14 @@ export class MockDataService {
 
   getCurrentRate(): CurrencyRate {
     return {
-      id: 'current-rate',
-      fromCurrency: Currency.OURO_REAL,
-      toCurrency: Currency.TIBAR,
       rate: this._INITIAL_RATE,
-      lastUpdated: new Date(),
+      lastUpdated: new Date().toISOString(),
     };
   }
 
   generateMockTransactions(): Transaction[] {
     return [...MOCK_TRANSACTIONS].sort(
-      (a, b) => b.timestamp.getTime() - a.timestamp.getTime()
+      (a, b) => Number(b.id.replace('TXN-', '')) - Number(a.id.replace('TXN-', ''))
     );
-  }
-
-  getCurrencyName(currency: Currency): string {
-    switch (currency) {
-      case Currency.OURO_REAL:
-        return 'Ouro Real';
-      case Currency.TIBAR:
-        return 'Tibar';
-    }
   }
 }

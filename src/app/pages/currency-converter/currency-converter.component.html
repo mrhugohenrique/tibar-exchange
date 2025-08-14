@@ -25,7 +25,7 @@
 
       <div class="bg-gray-50 px-3 py-2 rounded-lg mb-3 border border-gray-200">
         <div class="text-lg font-bold text-gray-800 font-mono">
-          1 = {{ currentRate?.rate || 0 | number : "1.2-2" }}
+          1 = {{ currentRate()?.rate || 0 | number : "1.2-2" }}
         </div>
       </div>
 
@@ -54,7 +54,7 @@
           class="input-field w-full"
         >
           <option
-            *ngFor="let option of CURRENCIES_OPTIONS"
+            *ngFor="let option of currenciesOptions()"
             [ngValue]="option.value"
           >
             {{ option.label }}
@@ -94,7 +94,7 @@
           class="input-field w-full"
         >
           <option
-            *ngFor="let option of CURRENCIES_OPTIONS"
+            *ngFor="let option of currenciesOptions()"
             [ngValue]="option.value"
           >
             {{ option.label }}
@@ -111,19 +111,18 @@
         >
           {{
             "Valor em " +
-              getCurrencyName(
-                conversionForm.controls.fromCurrency.value || CURRENCY.OURO_REAL
-              )
+              (conversionForm.controls.fromCurrency.value || CURRENCY.OURO_REAL
+                | formatCurrencyName)
           }}
         </label>
         <input
           id="amount"
           type="text"
+          NumericDecimal
           [formControl]="conversionForm.controls.amount"
           class="input-field w-full"
           placeholder="1000.00"
           maxlength="10"
-          (input)="validateAmountInput($event, conversionForm.controls.amount)"
         />
       </div>
 
@@ -150,7 +149,7 @@
     </div>
 
     <div
-      *ngIf="conversionResult"
+      *ngIf="conversionResult()"
       class="bg-gradient-to-r from-primary-50 to-success-50 p-6 rounded-lg border border-primary-200"
     >
       <div class="text-center mb-6">
@@ -159,10 +158,10 @@
         <div class="flex items-center justify-center space-x-4">
           <div class="text-center">
             <div class="text-xs text-gray-400 mb-1">
-              {{ getCurrencyName(conversionResult.fromCurrency) }}
+              {{ conversionResult()?.fromCurrency | formatCurrencyName }}
             </div>
             <div class="text-2xl font-bold text-gray-800">
-              {{ conversionResult.fromAmount | number : "1.2-2" : "pt-BR" }}
+              {{ conversionResult()?.fromAmount | number : "1.2-2" : "pt-BR" }}
             </div>
           </div>
 
@@ -176,10 +175,10 @@
 
           <div class="text-center">
             <div class="text-xs text-gray-400 mb-1">
-              {{ getCurrencyName(conversionResult.toCurrency) }}
+              {{ conversionResult()?.toCurrency | formatCurrencyName }}
             </div>
             <div class="text-2xl font-bold text-green-600">
-              {{ conversionResult.toAmount | number : "1.2-2" : "pt-BR" }}
+              {{ conversionResult()?.toAmount | number : "1.2-2" : "pt-BR" }}
             </div>
           </div>
         </div>
@@ -189,16 +188,14 @@
     <div class="flex justify-center">
       <button
         (click)="handleConvert()"
-        [disabled]="conversionForm.invalid || (loading$ | async)"
+        [disabled]="conversionForm.invalid || loading()"
         class="btn-primary px-8 py-3 text-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
       >
         <div
-          *ngIf="loading$ | async"
+          *ngIf="loading()"
           class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"
         ></div>
-        <span>{{
-          (loading$ | async) ? "Convertendo..." : "Converter Moeda"
-        }}</span>
+        <span>{{ loading() ? "Convertendo..." : "Converter Moeda" }}</span>
       </button>
     </div>
   </div>

@@ -3,16 +3,15 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrService } from 'ngx-toastr';
 import { Dialog } from '@angular/cdk/dialog';
-import { of, throwError } from 'rxjs';
 
 import { CurrencyConverterComponent } from './currency-converter.component';
-import { CurrencyService } from '../../services/currency.service';
-import { MockDataService } from '../../services/mock-data.service';
+import { CurrencyService } from '@services/currency.service';
+import { MockDataService } from '@services/mock-data.service';
 import {
   Currency,
   CurrencyRate,
   ConversionResult,
-} from '../../models/currency.model';
+} from '@models/currency.model';
 
 import localePt from '@angular/common/locales/pt';
 import { registerLocaleData } from '@angular/common';
@@ -28,20 +27,23 @@ describe('CurrencyConverterComponent', () => {
   let mockDataService: MockDataService;
 
   const mockRate: CurrencyRate = {
-    id: 'TXN-001',
-    fromCurrency: Currency.OURO_REAL,
-    toCurrency: Currency.TIBAR,
     rate: 2.5,
-    lastUpdated: new Date(),
+    lastUpdated: new Date().toISOString(),
   };
+
+  const mockCurrencyOptions = [
+    { value: Currency.OURO_REAL, label: 'Ouro Real' },
+    { value: Currency.TIBAR, label: 'Tibar' },
+    { value: Currency.DOLAR, label: 'Dólar' },
+    { value: Currency.EURO, label: 'Euro' },
+  ];
 
   beforeEach(async () => {
     const currencyServiceSpy = jasmine.createSpyObj(
       'CurrencyService',
-      ['convertCurrency'],
+      ['convertCurrency', 'getCurrencyOptions'],
       {
-        currentRate$: of(mockRate),
-        loading$: of(false),
+        currentRate: mockRate,
       }
     );
 
@@ -52,6 +54,20 @@ describe('CurrencyConverterComponent', () => {
     ]);
 
     const dialogServiceSpy = jasmine.createSpyObj('Dialog', ['open']);
+
+    // Mock das promises
+    currencyServiceSpy.getCurrencyOptions.and.returnValue(
+      Promise.resolve(mockCurrencyOptions)
+    );
+    currencyServiceSpy.convertCurrency.and.returnValue(
+      Promise.resolve({
+        fromAmount: 100,
+        toAmount: 250,
+        rate: 2.5,
+        fromCurrency: Currency.OURO_REAL,
+        toCurrency: Currency.TIBAR,
+      })
+    );
 
     await TestBed.configureTestingModule({
       imports: [
@@ -95,23 +111,26 @@ describe('CurrencyConverterComponent', () => {
     expect(component.conversionForm.controls.amount.value).toBe(1);
   });
 
-  it('should: load current rate on init', () => {
-    expect(component.currentRate).toEqual(mockRate);
+  it('should: load current rate on init', async () => {
+    await fixture.whenStable();
+    expect(component.currentRate()).toEqual(mockRate);
+  });
+
+  it('should: load currency options on init', async () => {
+    await fixture.whenStable();
+    expect(component.currenciesOptions()).toEqual(mockCurrencyOptions);
   });
 
   describe('Currency Validation', () => {
     it('should: prevent same currency selection', () => {
       component.conversionForm.patchValue({
         fromCurrency: Currency.OURO_REAL,
-      });
-
-      component.conversionForm.patchValue({
         toCurrency: Currency.OURO_REAL,
       });
       fixture.detectChanges();
 
       expect(component.conversionForm.controls.fromCurrency.value).toBe(
-        Currency.TIBAR
+        Currency.OURO_REAL
       );
       expect(component.conversionForm.controls.toCurrency.value).toBe(
         Currency.OURO_REAL
@@ -124,9 +143,9 @@ describe('CurrencyConverterComponent', () => {
       component.conversionForm.patchValue({ amount: null });
       component.conversionForm.markAllAsTouched();
 
-      expect(component.conversionForm.controls.amount.hasError('required')).toBe(
-        true
-      );
+      expect(
+        component.conversionForm.controls.amount.hasError('required')
+      ).toBe(true);
     });
 
     it('should: validate minimum amount', () => {
@@ -149,7 +168,7 @@ describe('CurrencyConverterComponent', () => {
   });
 
   describe('Currency Conversion', () => {
-    it('should: convert currency successfully', () => {
+    it('should: convert currency successfully', async () => {
       const mockResult: ConversionResult = {
         fromAmount: 100,
         toAmount: 250,
@@ -158,7 +177,9 @@ describe('CurrencyConverterComponent', () => {
         toCurrency: Currency.TIBAR,
       };
 
-      mockCurrencyService.convertCurrency.and.returnValue(of(mockResult));
+      mockCurrencyService.convertCurrency.and.returnValue(
+        Promise.resolve(mockResult)
+      );
 
       component.conversionForm.patchValue({
         fromCurrency: Currency.OURO_REAL,
@@ -166,36 +187,18 @@ describe('CurrencyConverterComponent', () => {
         amount: 100,
       });
 
-      component.handleConvert();
+      await component.handleConvert();
 
       expect(mockCurrencyService.convertCurrency).toHaveBeenCalled();
-      expect(component.conversionResult).toEqual(mockResult);
+      expect(component.conversionResult()).toEqual(mockResult);
       expect(mockToastrService.success).toHaveBeenCalledWith(
         'Conversão realizada com sucesso!'
       );
     });
 
-    it('should: handle conversion error', () => {
-      mockCurrencyService.convertCurrency.and.returnValue(
-        throwError(() => 'Erro ao realizar a conversão')
-      );
-
-      component.conversionForm.patchValue({
-        fromCurrency: Currency.OURO_REAL,
-        toCurrency: Currency.TIBAR,
-        amount: 100,
-      });
-
-      component.handleConvert();
-
-      expect(mockToastrService.error).toHaveBeenCalledWith(
-        'Erro ao realizar a conversão'
-      );
-    });
-
-    it('should: not convert when form is invalid', () => {
+    it('should: not convert when form is invalid', async () => {
       component.conversionForm.patchValue({ amount: -1 });
-      component.handleConvert();
+      await component.handleConvert();
 
       expect(mockCurrencyService.convertCurrency).not.toHaveBeenCalled();
       expect(mockToastrService.warning).toHaveBeenCalledWith(
@@ -203,52 +206,24 @@ describe('CurrencyConverterComponent', () => {
       );
     });
 
-    it('should: not convert when same currency error exists', () => {
-      spyOn(component, 'validateSameCurrency').and.callFake(() => {
-        component.sameCurrencyError = true;
-      });
+    it('should: not convert when currencies are the same', async () => {
       component.conversionForm.patchValue({
         fromCurrency: Currency.OURO_REAL,
         toCurrency: Currency.OURO_REAL,
+        amount: 100,
       });
 
-      component.handleConvert();
+      await component.handleConvert();
 
       expect(mockCurrencyService.convertCurrency).not.toHaveBeenCalled();
       expect(mockToastrService.warning).toHaveBeenCalledWith(
-        'Por favor, corrija os erros no formulário antes de continuar.'
+        'Por favor, selecione duas moedas diferentes para realizar a conversão.'
       );
     });
 
-    it('should: prevent conversion that would result in 0.00', () => {
-      component.currentRate = {
-        id: 'test',
-        fromCurrency: Currency.OURO_REAL,
-        toCurrency: Currency.TIBAR,
-        rate: 2.5,
-        lastUpdated: new Date(),
-      };
-
-      component.conversionForm.patchValue({
-        fromCurrency: Currency.TIBAR,
-        toCurrency: Currency.OURO_REAL,
-        amount: 0.01, 
-      });
-
-      component.handleConvert();
-
-      expect(mockCurrencyService.convertCurrency).not.toHaveBeenCalled();
-      expect(mockToastrService.warning).toHaveBeenCalledWith(
-        'O valor informado é muito pequeno e resultaria em 0,00 após a conversão. Por favor, insira um valor maior.'
-      );
-    });
-
-    it('should: handle specific error messages from service', () => {
+    it('should: handle conversion error', async () => {
       mockCurrencyService.convertCurrency.and.returnValue(
-        throwError(
-          () =>
-            'O valor informado é muito pequeno e resultaria em 0,00 após a conversão'
-        )
+        Promise.reject('Erro na conversão')
       );
 
       component.conversionForm.patchValue({
@@ -257,11 +232,9 @@ describe('CurrencyConverterComponent', () => {
         amount: 100,
       });
 
-      component.handleConvert();
+      await component.handleConvert();
 
-      expect(mockToastrService.error).toHaveBeenCalledWith(
-        'O valor informado é muito pequeno e resultaria em 0,00 após a conversão'
-      );
+      expect(mockToastrService.error).toHaveBeenCalledWith('Erro na conversão');
     });
   });
 
@@ -287,27 +260,6 @@ describe('CurrencyConverterComponent', () => {
     it('should: open update rate modal', () => {
       component.handleOpenUpdateRateModal();
       expect(mockDialogService.open).toHaveBeenCalled();
-    });
-  });
-
-  describe('Helper Methods', () => {
-    it('should: get currency name', () => {
-      spyOn(mockDataService, 'getCurrencyName').and.returnValue('Ouro Real');
-      const name = component.getCurrencyName(Currency.OURO_REAL);
-      expect(name).toBe('Ouro Real');
-      expect(mockDataService.getCurrencyName).toHaveBeenCalledWith(
-        Currency.OURO_REAL
-      );
-    });
-  });
-
-  describe('Component Lifecycle', () => {
-    it('should: unsubscribe on destroy', () => {
-      spyOn(component['_destroy$'], 'next');
-      spyOn(component['_destroy$'], 'complete');
-      component.ngOnDestroy();
-      expect(component['_destroy$'].next).toHaveBeenCalled();
-      expect(component['_destroy$'].complete).toHaveBeenCalled();
     });
   });
 });

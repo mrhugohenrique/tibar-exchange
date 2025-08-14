@@ -1,9 +1,6 @@
 export interface CurrencyRate {
-  id: string;
-  fromCurrency: Currency;
-  toCurrency: Currency;
   rate: number;
-  lastUpdated: Date;
+  lastUpdated: string;
 }
 
 export interface Transaction {
@@ -13,7 +10,7 @@ export interface Transaction {
   fromAmount: number;
   toAmount: number;
   rate: number;
-  timestamp: Date;
+  timestamp: string;
 }
 
 export interface ConversionRequest {
@@ -31,17 +28,47 @@ export interface ConversionResult {
 }
 
 export enum Currency {
-  OURO_REAL = 1,
-  TIBAR = 2
+  OURO_REAL = 'OURO_REAL',
+  TIBAR = 'TIBAR',
+  DOLAR = 'DOLAR',
 }
+
+export interface CurrencyInfo {
+  code: Currency;
+  name: string;
+  isActive: boolean;
+}
+
+export const CURRENCY_CONFIG: Record<Currency, CurrencyInfo> = {
+  [Currency.OURO_REAL]: {
+    code: Currency.OURO_REAL,
+    name: 'Ouro Real',
+    isActive: true,
+  },
+  [Currency.TIBAR]: {
+    code: Currency.TIBAR,
+    name: 'Tibar',
+    isActive: true,
+  },
+  [Currency.DOLAR]: {
+    code: Currency.DOLAR,
+    name: 'Dólar',
+    isActive: false,
+  },
+};
 
 export interface FilterOptions {
   fromCurrency?: Currency;
   toCurrency?: Currency;
-  dateFrom?: Date;
-  dateTo?: Date;
+  dateFrom?: string;
+  dateTo?: string;
   minAmount?: number;
   maxAmount?: number;
+}
+
+export interface SelectOption {
+  value: Currency;
+  label: string;
 }
 
 export interface PaginationOptions {

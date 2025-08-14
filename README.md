@@ -6,6 +6,8 @@ Este é um sistema de conversão de moedas desenvolvido para o **Mercado de Pulg
 
 **Taxa de Conversão:** 1 Ouro Real = 2,5 Tibares (variável conforme demanda do mercado)
 
+![Tibar Exchange](src/assets/icon/money.png)
+
 ## 🚀 Funcionalidades
 
 ### 💱 Painel de Conversão
@@ -18,12 +20,10 @@ Este é um sistema de conversão de moedas desenvolvido para o **Mercado de Pulg
 ### 📊 Histórico de Transações
 - **Tabela Interativa:** Exibição de todas as transações realizadas
 - **Filtros Avançados:** 
-  - Por tipo de moeda (origem/destino)
-  - Por data da transação
-  - Por intervalo de valores
-  - Por nome do mercador
-- **Paginação:** Navegação eficiente entre páginas
-- **Detalhes da Transação:** Modal com informações completas
+  - Por data da transação (início e fim)
+  - Por intervalo de valores (mínimo e máximo)
+- **Paginação:** Navegação eficiente entre páginas de resultados
+- **Detalhes da Transação:** Modal com informações completas da transação
 
 ### 🎨 Design e UX
 - **Design Responsivo:** Otimizado para desktop, tablet e mobile
@@ -36,6 +36,7 @@ Este é um sistema de conversão de moedas desenvolvido para o **Mercado de Pulg
 - **TypeScript** - Linguagem de programação
 - **Tailwind CSS** - Framework de estilos
 - **NGX-Toastr** - Sistema de notificações
+- **Angular CDK** - Componentes de interface
 - **RxJS** - Programação reativa
 - **Jasmine/Karma** - Testes unitários
 
@@ -69,16 +70,18 @@ Abra seu navegador e vá para `http://localhost:4200`
 ### Scripts Disponíveis
 
 ```bash
+# Iniciar servidor de desenvolvimento
 npm start
 
+# Compilar o projeto para produção
 npm run build
 
+# Executar testes unitários
 npm test
 
 ```
 
 ## 🧪 Testes
-
 O projeto inclui **testes unitários abrangentes** cobrindo mais de **80% do código**, incluindo:
 
 ### Componentes Testados
@@ -101,30 +104,38 @@ O projeto inclui **testes unitários abrangentes** cobrindo mais de **80% do có
 - **Tratamento de Erros:** Cenários de falha
 - **Performance:** Otimizações e memory leaks
 
-### Executar testes:
-```bash
-npm test
-
-npm run test:watch
-```
 
 ## 📁 Estrutura do Projeto
 
 ```
 src/
-├── components/
-│   ├── currency-converter/          # Componente de conversão
-│   ├── transaction-history/         # Histórico de transações
-│   ├── transaction-detail-modal/    # Modal de detalhes
-│   ├── update-rate-modal/          # Modal de atualização de taxa
-│   └── loading/                    # Componente de loading
-├── models/
-│   └── currency.model.ts           # Interfaces e tipos
-├── services/
-│   ├── currency.service.ts         # Serviço principal
-│   └── mock-data.service.ts        # Dados mockados
-├── main.ts                         # Ponto de entrada
+├── app/
+│   ├── data/
+│   │   └── database.ts             # Dados mockados para transações
+│   ├── pages/
+│   │   ├── currency-converter/     # Componente de conversão de moedas
+│   │   │   └── update-rate-modal/  # Modal para atualização de taxa
+│   │   └── transaction-history/    # Componente de histórico de transações
+│   │       └── transaction-detail-modal/ # Modal de detalhes da transação
+│   ├── services/
+│   │   ├── currency.service.ts     # Serviço principal de conversão e transações
+│   │   ├── loading.service.ts      # Serviço de gerenciamento de estados de loading
+│   │   └── mock-data.service.ts    # Serviço de dados mockados
+│   └── shared/
+│       ├── components/
+│       │   ├── header/             # Componente de cabeçalho
+│       │   ├── loading/            # Componente de indicador de carregamento
+│       │   └── paginated-table/    # Componente de tabela com paginação
+│       ├── directives/
+│       │   └── numeric-decimal.directive.ts # Diretiva para campos numéricos
+│       ├── interfaces/             # Interfaces compartilhadas
+│       ├── models/
+│       │   └── currency.model.ts   # Modelos de dados para moedas e transações
+│       └── pipes/                  # Pipes para formatação
+├── assets/                         # Recursos estáticos (ícones, imagens)
+├── main.ts                         # Ponto de entrada da aplicação
 └── styles.scss                     # Estilos globais
 ```
 
 ## 📄 Licença
+Este projeto está licenciado sob a licença MIT - veja o arquivo LICENSE para mais detalhes.

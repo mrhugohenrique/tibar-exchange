@@ -1,5 +1,5 @@
 import { FormControl } from '@angular/forms';
-import { Currency } from '../../models/currency.model';
+import { Currency } from '@models/currency.model';
 
 export interface CurrencyConverterInterface {
   fromCurrency: FormControl<Currency | null>;

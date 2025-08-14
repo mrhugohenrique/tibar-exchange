@@ -4,8 +4,8 @@ import localePt from '@angular/common/locales/pt';
 import { registerLocaleData } from '@angular/common';
 
 import { TransactionDetailModalComponent } from './transaction-detail-modal.component';
-import { MockDataService } from '../../../services/mock-data.service';
-import { Currency, Transaction } from '../../../models/currency.model';
+import { MockDataService } from '@services/mock-data.service';
+import { Currency, Transaction } from '@models/currency.model';
 
 registerLocaleData(localePt, 'pt-BR');
 
@@ -23,7 +23,7 @@ describe('TransactionDetailModalComponent', () => {
       fromAmount: 100,
       toAmount: 250,
       rate: 2.5,
-      timestamp: new Date('2025-08-15T10:30:00'),
+      timestamp: '2025-08-15T10:30:00',
     };
 
     beforeEach(async () => {
@@ -57,26 +57,6 @@ describe('TransactionDetailModalComponent', () => {
     it('should: close modal', () => {
       component.handleClose();
       expect(mockDialogRef.close).toHaveBeenCalled();
-    });
-
-    it('should: format date correctly', () => {
-      const date = new Date('2025-08-15T10:30:00');
-      const formatted = component.formatDateTime(date);
-      expect(formatted).toContain('15/08/2025');
-      expect(formatted).toContain('10:30');
-    });
-
-    it('should: handle undefined date', () => {
-      const formatted = component.formatDateTime(undefined);
-      expect(formatted).toBe('N/A');
-    });
-
-    it('should: unsubscribe on destroy', () => {
-      spyOn(component['_destroy$'], 'next');
-      spyOn(component['_destroy$'], 'complete');
-      component.ngOnDestroy();
-      expect(component['_destroy$'].next).toHaveBeenCalled();
-      expect(component['_destroy$'].complete).toHaveBeenCalled();
     });
   });
 
