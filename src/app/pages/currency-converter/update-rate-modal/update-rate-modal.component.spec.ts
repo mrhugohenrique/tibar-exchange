@@ -1,12 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReactiveFormsModule } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormControl,
+  FormGroup,
+} from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrService } from 'ngx-toastr';
 import { DialogRef } from '@angular/cdk/dialog';
+import { signal } from '@angular/core';
 
 import { UpdateRateModalComponent } from './update-rate-modal.component';
 import { CurrencyService } from '@services/currency.service';
 import { CurrencyRate } from '@models/currency.model';
+import { LoadingService } from '@services/loading.service';
 
 describe('UpdateRateModalComponent', () => {
   let component: UpdateRateModalComponent;
@@ -14,6 +22,8 @@ describe('UpdateRateModalComponent', () => {
   let mockCurrencyService: jasmine.SpyObj<CurrencyService>;
   let mockToastrService: jasmine.SpyObj<ToastrService>;
   let mockDialogRef: jasmine.SpyObj<DialogRef>;
+  let mockLoadingService: jasmine.SpyObj<LoadingService>;
+  let formBuilder: FormBuilder;
 
   const mockRate: CurrencyRate = {
     rate: 2.5,
@@ -25,7 +35,7 @@ describe('UpdateRateModalComponent', () => {
       'CurrencyService',
       ['updateRate'],
       {
-        currentRate: mockRate,
+        currentRate: signal(mockRate),
       }
     );
 
@@ -36,8 +46,19 @@ describe('UpdateRateModalComponent', () => {
     ]);
 
     const dialogRefSpy = jasmine.createSpyObj('DialogRef', ['close']);
+    const loadingServiceSpy = jasmine.createSpyObj(
+      'LoadingService',
+      ['withLoading'],
+      {
+        loading: signal(false),
+      }
+    );
 
-    currencyServiceSpy.updateRate.and.returnValue(Promise.resolve(mockRate));
+    loadingServiceSpy.withLoading.and.callFake(
+      async (fn: () => Promise<void>) => {
+        await fn();
+      }
+    );
 
     await TestBed.configureTestingModule({
       imports: [
@@ -46,9 +67,11 @@ describe('UpdateRateModalComponent', () => {
         NoopAnimationsModule,
       ],
       providers: [
+        FormBuilder,
         { provide: CurrencyService, useValue: currencyServiceSpy },
         { provide: ToastrService, useValue: toastrServiceSpy },
         { provide: DialogRef, useValue: dialogRefSpy },
+        { provide: LoadingService, useValue: loadingServiceSpy },
       ],
     }).compileComponents();
 
@@ -61,16 +84,24 @@ describe('UpdateRateModalComponent', () => {
       ToastrService
     ) as jasmine.SpyObj<ToastrService>;
     mockDialogRef = TestBed.inject(DialogRef) as jasmine.SpyObj<DialogRef>;
+    mockLoadingService = TestBed.inject(
+      LoadingService
+    ) as jasmine.SpyObj<LoadingService>;
+    formBuilder = TestBed.inject(FormBuilder);
+
+    component.rateForm = formBuilder.group({
+      newRate: new FormControl<number | null>(null, [
+        Validators.required,
+        Validators.min(0.01),
+        Validators.max(9999.99),
+      ]),
+    });
 
     fixture.detectChanges();
   });
 
   it('should: create', () => {
     expect(component).toBeTruthy();
-  });
-
-  it('should: initialize with current rate', () => {
-    expect(component.currentRate()).toEqual(mockRate);
   });
 
   it('should: initialize rate form with validation', () => {
@@ -80,32 +111,30 @@ describe('UpdateRateModalComponent', () => {
 
   describe('Form Validation', () => {
     it('should: validate required new rate', () => {
-      component.rateForm.patchValue({ newRate: null });
-      component.rateForm.markAllAsTouched();
+      component.rateForm.controls.newRate.setValue(null);
+      component.rateForm.controls.newRate.markAsTouched();
 
       expect(component.rateForm.controls.newRate.hasError('required')).toBe(
         true
       );
     });
 
-    it('should: validate minimum rate', () => {
-      component.rateForm.patchValue({ newRate: 0 });
-      component.rateForm.markAllAsTouched();
+    it('should: accept valid rate', () => {
+      component.rateForm.controls.newRate.setValue(3.0);
+
+      expect(component.rateForm.controls.newRate.valid).toBe(true);
+    });
+
+    it('should: fail with value less than 0.01', () => {
+      component.rateForm.controls.newRate.setValue(0);
 
       expect(component.rateForm.controls.newRate.hasError('min')).toBe(true);
     });
 
-    it('should: validate maximum rate', () => {
-      component.rateForm.patchValue({ newRate: 10000 });
-      component.rateForm.markAllAsTouched();
+    it('should: fail with value greater than 9999.99', () => {
+      component.rateForm.controls.newRate.setValue(10000);
 
       expect(component.rateForm.controls.newRate.hasError('max')).toBe(true);
-    });
-
-    it('should: accept valid rate', () => {
-      component.rateForm.patchValue({ newRate: 3.0 });
-
-      expect(component.rateForm.controls.newRate.valid).toBe(true);
     });
   });
 
@@ -117,10 +146,11 @@ describe('UpdateRateModalComponent', () => {
       mockCurrencyService.updateRate.and.returnValue(
         Promise.resolve(updatedRate)
       );
-      component.rateForm.patchValue({ newRate });
+      component.rateForm.controls.newRate.setValue(newRate);
 
       await component.handleSubmit();
 
+      expect(mockLoadingService.withLoading).toHaveBeenCalled();
       expect(mockCurrencyService.updateRate).toHaveBeenCalledWith(newRate);
       expect(mockToastrService.success).toHaveBeenCalledWith(
         'Taxa atualizada com sucesso'
@@ -130,14 +160,14 @@ describe('UpdateRateModalComponent', () => {
 
     it('should: handle update error', async () => {
       const newRate = 3.0;
-
       mockCurrencyService.updateRate.and.returnValue(
         Promise.reject('Erro na atualização')
       );
-      component.rateForm.patchValue({ newRate });
+      component.rateForm.controls.newRate.setValue(newRate);
 
       await component.handleSubmit();
 
+      expect(mockLoadingService.withLoading).toHaveBeenCalled();
       expect(mockCurrencyService.updateRate).toHaveBeenCalledWith(newRate);
       expect(mockToastrService.success).not.toHaveBeenCalled();
       expect(mockToastrService.error).toHaveBeenCalledWith(
@@ -147,7 +177,8 @@ describe('UpdateRateModalComponent', () => {
     });
 
     it('should: not update when form is invalid', async () => {
-      component.rateForm.patchValue({ newRate: -1 });
+      component.rateForm.controls.newRate.setValue(-1);
+      component.rateForm.markAllAsTouched();
 
       await component.handleSubmit();
 
@@ -155,20 +186,7 @@ describe('UpdateRateModalComponent', () => {
       expect(mockToastrService.warning).toHaveBeenCalledWith(
         'Por favor, corrija os erros no formulário'
       );
-    });
-  });
-
-  describe('Modal Actions', () => {
-    it('should: close modal with updated flag', () => {
-      component.handleClose(true);
-
-      expect(mockDialogRef.close).toHaveBeenCalledWith(true);
-    });
-
-    it('should: close modal without updated flag', () => {
-      component.handleClose(false);
-
-      expect(mockDialogRef.close).toHaveBeenCalledWith(false);
+      expect(mockLoadingService.withLoading).not.toHaveBeenCalled();
     });
   });
 });

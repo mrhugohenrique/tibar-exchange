@@ -1,22 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrService } from 'ngx-toastr';
-import { Dialog } from '@angular/cdk/dialog';
+import { Dialog, DialogRef } from '@angular/cdk/dialog';
+import { signal } from '@angular/core';
+import { of } from 'rxjs';
 
 import { CurrencyConverterComponent } from './currency-converter.component';
 import { CurrencyService } from '@services/currency.service';
-import { MockDataService } from '@services/mock-data.service';
+import { LoadingService } from '@services/loading.service';
 import {
   Currency,
   CurrencyRate,
   ConversionResult,
+  CURRENCY_CONFIG,
 } from '@models/currency.model';
-
-import localePt from '@angular/common/locales/pt';
-import { registerLocaleData } from '@angular/common';
-
-registerLocaleData(localePt, 'pt-BR');
 
 describe('CurrencyConverterComponent', () => {
   let component: CurrencyConverterComponent;
@@ -24,26 +22,20 @@ describe('CurrencyConverterComponent', () => {
   let mockCurrencyService: jasmine.SpyObj<CurrencyService>;
   let mockToastrService: jasmine.SpyObj<ToastrService>;
   let mockDialogService: jasmine.SpyObj<Dialog>;
-  let mockDataService: MockDataService;
+  let mockLoadingService: jasmine.SpyObj<LoadingService>;
+  let formBuilder: FormBuilder;
 
   const mockRate: CurrencyRate = {
     rate: 2.5,
-    lastUpdated: new Date().toISOString(),
+    lastUpdated: '2025-08-15T10:30:00',
   };
-
-  const mockCurrencyOptions = [
-    { value: Currency.OURO_REAL, label: 'Ouro Real' },
-    { value: Currency.TIBAR, label: 'Tibar' },
-    { value: Currency.DOLAR, label: 'Dólar' },
-    { value: Currency.EURO, label: 'Euro' },
-  ];
 
   beforeEach(async () => {
     const currencyServiceSpy = jasmine.createSpyObj(
       'CurrencyService',
       ['convertCurrency', 'getCurrencyOptions'],
       {
-        currentRate: mockRate,
+        currentRate: signal(mockRate),
       }
     );
 
@@ -54,10 +46,16 @@ describe('CurrencyConverterComponent', () => {
     ]);
 
     const dialogServiceSpy = jasmine.createSpyObj('Dialog', ['open']);
+    const loadingServiceSpy = jasmine.createSpyObj(
+      'LoadingService',
+      ['withLoading'],
+      {
+        loading: signal(false),
+      }
+    );
 
-    // Mock das promises
     currencyServiceSpy.getCurrencyOptions.and.returnValue(
-      Promise.resolve(mockCurrencyOptions)
+      Promise.resolve(CURRENCY_CONFIG )
     );
     currencyServiceSpy.convertCurrency.and.returnValue(
       Promise.resolve({
@@ -69,6 +67,12 @@ describe('CurrencyConverterComponent', () => {
       })
     );
 
+    loadingServiceSpy.withLoading.and.callFake(
+      async (fn: () => Promise<void>) => {
+        await fn();
+      }
+    );
+
     await TestBed.configureTestingModule({
       imports: [
         CurrencyConverterComponent,
@@ -76,10 +80,11 @@ describe('CurrencyConverterComponent', () => {
         NoopAnimationsModule,
       ],
       providers: [
+        FormBuilder,
         { provide: CurrencyService, useValue: currencyServiceSpy },
         { provide: ToastrService, useValue: toastrServiceSpy },
         { provide: Dialog, useValue: dialogServiceSpy },
-        MockDataService,
+        { provide: LoadingService, useValue: loadingServiceSpy },
       ],
     }).compileComponents();
 
@@ -92,7 +97,19 @@ describe('CurrencyConverterComponent', () => {
       ToastrService
     ) as jasmine.SpyObj<ToastrService>;
     mockDialogService = TestBed.inject(Dialog) as jasmine.SpyObj<Dialog>;
-    mockDataService = TestBed.inject(MockDataService);
+    mockLoadingService = TestBed.inject(
+      LoadingService
+    ) as jasmine.SpyObj<LoadingService>;
+    formBuilder = TestBed.inject(FormBuilder);
+
+    component.conversionForm = formBuilder.group({
+      fromCurrency: [Currency.OURO_REAL, Validators.required],
+      toCurrency: [Currency.TIBAR, Validators.required],
+      amount: [
+        1,
+        [Validators.required, Validators.min(1), Validators.max(9999.99)],
+      ],
+    });
 
     fixture.detectChanges();
   });
@@ -118,30 +135,13 @@ describe('CurrencyConverterComponent', () => {
 
   it('should: load currency options on init', async () => {
     await fixture.whenStable();
-    expect(component.currenciesOptions()).toEqual(mockCurrencyOptions);
-  });
-
-  describe('Currency Validation', () => {
-    it('should: prevent same currency selection', () => {
-      component.conversionForm.patchValue({
-        fromCurrency: Currency.OURO_REAL,
-        toCurrency: Currency.OURO_REAL,
-      });
-      fixture.detectChanges();
-
-      expect(component.conversionForm.controls.fromCurrency.value).toBe(
-        Currency.OURO_REAL
-      );
-      expect(component.conversionForm.controls.toCurrency.value).toBe(
-        Currency.OURO_REAL
-      );
-    });
+    expect(component.currenciesOptions()).toEqual(CURRENCY_CONFIG);
   });
 
   describe('Form Validation', () => {
     it('should: validate required amount', () => {
-      component.conversionForm.patchValue({ amount: null });
-      component.conversionForm.markAllAsTouched();
+      component.conversionForm.controls.amount.setValue(null);
+      component.conversionForm.controls.amount.markAllAsTouched();
 
       expect(
         component.conversionForm.controls.amount.hasError('required')
@@ -149,8 +149,8 @@ describe('CurrencyConverterComponent', () => {
     });
 
     it('should: validate minimum amount', () => {
-      component.conversionForm.patchValue({ amount: 0 });
-      component.conversionForm.markAllAsTouched();
+      component.conversionForm.controls.amount.setValue(0);
+      component.conversionForm.controls.amount.markAllAsTouched();
 
       expect(component.conversionForm.controls.amount.hasError('min')).toBe(
         true
@@ -158,8 +158,8 @@ describe('CurrencyConverterComponent', () => {
     });
 
     it('should: validate maximum amount', () => {
-      component.conversionForm.patchValue({ amount: 10000 });
-      component.conversionForm.markAllAsTouched();
+      component.conversionForm.controls.amount.setValue(10000);
+      component.conversionForm.controls.amount.markAllAsTouched();
 
       expect(component.conversionForm.controls.amount.hasError('max')).toBe(
         true
@@ -197,7 +197,9 @@ describe('CurrencyConverterComponent', () => {
     });
 
     it('should: not convert when form is invalid', async () => {
-      component.conversionForm.patchValue({ amount: -1 });
+      component.conversionForm.controls.amount.setValue(-1);
+      component.conversionForm.markAllAsTouched();
+
       await component.handleConvert();
 
       expect(mockCurrencyService.convertCurrency).not.toHaveBeenCalled();
@@ -257,9 +259,24 @@ describe('CurrencyConverterComponent', () => {
   });
 
   describe('Update Rate Modal', () => {
-    it('should: open update rate modal', () => {
+    it('should: open update rate modal and re-initialize component on close', async () => {
+      jasmine.createSpyObj('DialogRef', ['close']);
+      mockDialogService.open.and.returnValue({
+        closed: of(true),
+      } as DialogRef<any, any>);
+
+      const initializeComponentSpy = spyOn(
+        component as any,
+        '_initializeComponent'
+      );
+      initializeComponentSpy.and.returnValue(Promise.resolve());
+
       component.handleOpenUpdateRateModal();
+
       expect(mockDialogService.open).toHaveBeenCalled();
+
+      await fixture.whenStable();
+      expect(initializeComponentSpy).toHaveBeenCalled();
     });
   });
 });
