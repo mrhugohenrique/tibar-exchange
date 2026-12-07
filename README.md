@@ -50,7 +50,7 @@ Este é um sistema de conversão de moedas desenvolvido para o **Mercado de Pulg
 
 1. **Clone o repositório:**
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/mrhugohenrique/tibar-exchange.git
 cd tibar-exchange
 ```
 
@@ -138,4 +138,9 @@ src/
 ```
 
 ## 📄 Licença
-Este projeto está licenciado sob a licença MIT - veja o arquivo LICENSE para mais detalhes.
+Este projeto está licenciado sob a licença MIT - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## 👨‍💻 Autor
+**Hugo Henrique**
+- GitHub: [@mrhugohenrique](https://github.com/mrhugohenrique)
+- LinkedIn: [linkedin.com/in/mrhugohenrique](https://www.linkedin.com/in/mrhugohenrique/)
