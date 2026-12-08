@@ -1,92 +1,87 @@
-<div class="bg-white rounded-xl card-shadow p-8">
-  <div
-    class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4"
-  >
-    <div>
-      <h2 class="text-xl md:text-2xl font-bold text-gray-800">
-        Histórico de Transações
-      </h2>
-      <p class="text-gray-600 text-sm md:text-base">
-        Visualize e filtre todas as transações realizadas
-      </p>
-    </div>
+<div class="ledger-card p-6 sm:p-8">
+  <div class="mb-6">
+    <h2 class="text-xl font-medium text-parchment-text">
+      Histórico de transações
+    </h2>
+    <p class="text-sm text-parchment-secondary mt-0.5">
+      Consulte e filtre os registros de câmbio realizados
+    </p>
   </div>
 
-  <div class="bg-gray-50 p-6 rounded-lg mb-6">
-    <div class="flex flex-wrap gap-4 items-end">
-      <div class="w-full sm:w-auto flex-1 min-w-[200px]">
+  <div class="bg-parchment-raised border border-black/[0.08] p-4 sm:p-5 rounded-xl mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+      <div>
         <label
           for="dateFrom"
-          class="block text-sm font-medium text-gray-800 mb-2"
-          >Data de Início</label
-        >
+          class="block text-xs font-medium text-parchment-secondary mb-1.5"
+        >Data de início</label>
         <input
           id="dateFrom"
           type="date"
           [formControl]="filterForm.controls.dateFrom"
-          class="input-field w-full"
+          class="input-field font-mono"
         />
       </div>
 
-      <div class="w-full sm:w-auto flex-1 min-w-[200px]">
-        <label for="dateTo" class="block text-sm font-medium text-gray-800 mb-2"
-          >Data de Fim</label
-        >
+      <div>
+        <label
+          for="dateTo"
+          class="block text-xs font-medium text-parchment-secondary mb-1.5"
+        >Data de fim</label>
         <input
           id="dateTo"
           type="date"
           [formControl]="filterForm.controls.dateTo"
-          class="input-field w-full"
+          class="input-field font-mono"
         />
       </div>
 
-      <div class="flex-1 min-w-[300px]">
-        <div class="flex gap-4">
-          <div class="flex-1">
-            <label
-              for="minAmount"
-              class="block text-sm font-medium text-gray-800 mb-2"
-              >Valor Mínimo</label
-            >
-            <input
-              id="minAmount"
-              type="text"
-              [formControl]="filterForm.controls.minAmount"
-              class="input-field w-full"
-              placeholder="0.00"
-              maxlength="10"
-              NumericDecimal
-            />
-          </div>
-          <div class="flex-1">
-            <label
-              for="maxAmount"
-              class="block text-sm font-medium text-gray-800 mb-2"
-              >Valor Máximo</label
-            >
-            <input
-              id="maxAmount"
-              type="text"
-              [formControl]="filterForm.controls.maxAmount"
-              class="input-field w-full"
-              placeholder="1000.00"
-              maxlength="10"
-              NumericDecimal
-            />
-          </div>
-        </div>
+      <div>
+        <label
+          for="minAmount"
+          class="block text-xs font-medium text-parchment-secondary mb-1.5"
+        >Valor mínimo</label>
+        <input
+          id="minAmount"
+          type="text"
+          [formControl]="filterForm.controls.minAmount"
+          class="input-field font-mono tabular"
+          placeholder="0.00"
+          maxlength="10"
+          NumericDecimal
+        />
       </div>
 
-      <div class="flex gap-3 mt-4 sm:mt-0">
+      <div>
+        <label
+          for="maxAmount"
+          class="block text-xs font-medium text-parchment-secondary mb-1.5"
+        >Valor máximo</label>
+        <input
+          id="maxAmount"
+          type="text"
+          [formControl]="filterForm.controls.maxAmount"
+          class="input-field font-mono tabular"
+          placeholder="1000.00"
+          maxlength="10"
+          NumericDecimal
+        />
+      </div>
+
+      <div class="flex gap-2">
         <button
           type="button"
           (click)="handleClearFilters()"
-          class="px-4 py-2 text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-lg transition-colors"
+          class="btn-secondary flex-1"
         >
-          Limpar Filtros
+          Limpar
         </button>
-        <button type="button" (click)="handleFilters()" class="btn-primary">
-          Aplicar Filtros
+        <button
+          type="button"
+          (click)="handleFilters()"
+          class="btn-primary flex-1"
+        >
+          Filtrar
         </button>
       </div>
     </div>

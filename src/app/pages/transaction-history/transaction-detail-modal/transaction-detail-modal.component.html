@@ -1,97 +1,84 @@
 <div
-  class="modal-content w-full max-w-xl mx-auto bg-white rounded-lg shadow-lg"
+  class="modal-content w-full max-w-lg mx-auto bg-parchment-card border border-black/[0.1] rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] overflow-hidden"
 >
-  <div class="flex items-center justify-between px-4 py-3 border-b">
-    <h3 class="text-lg font-semibold text-gray-800">Detalhes da Transação</h3>
+  <div class="flex items-center justify-between px-6 py-4 border-b border-black/[0.08]">
+    <h3 class="text-base font-medium text-parchment-text">Detalhes da transação</h3>
 
     <button
+      type="button"
       (click)="handleClose()"
-      class="flex items-center justify-center w-8 h-8 rounded-full text-gray-800 hover:text-gray-600 hover:bg-gray-100 transition"
+      class="flex items-center justify-center w-8 h-8 rounded-lg text-parchment-secondary hover:text-parchment-text hover:bg-parchment-raised transition-colors duration-150"
+      aria-label="Fechar"
     >
-      <span class="text-xl font-bold leading-none">×</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
     </button>
   </div>
 
-  <div class="p-6 space-y-6">
-    <div class="text-center bg-gray-50 p-4 rounded-lg">
-      <p class="text-sm text-gray-600 mb-2">ID da Transação</p>
-      <p class="text-2xl font-bold text-gray-800 font-mono">
-        {{ transaction?.id }}
-      </p>
+  <div class="p-6 space-y-5">
+    <div class="bg-parchment-raised border border-black/[0.08] p-4 rounded-lg flex items-center justify-between">
+      <span class="text-xs text-parchment-secondary">ID da transação</span>
+      <span class="font-mono text-sm font-medium tabular text-parchment-text">
+        #{{ transaction?.id }}
+      </span>
     </div>
 
-    <div
-      class="text-center bg-gradient-to-r from-primary-50 to-success-50 p-6 rounded-lg border border-primary-200"
-    >
-      <p class="text-sm text-gray-700 mb-4 font-medium">Conversão Realizada</p>
+    <div class="bg-parchment-raised p-5 rounded-xl border border-black/[0.08]">
+      <p class="text-xs text-parchment-secondary mb-3 text-center">Conversão realizada</p>
 
-      <div class="flex items-center justify-center gap-4">
+      <div class="flex items-center justify-center gap-5">
         <div class="text-center">
-          <div class="text-xs text-gray-400 mb-1">
+          <div class="text-xs text-parchment-muted mb-1">
             {{ transaction?.fromCurrency | formatCurrencyName }}
           </div>
-          <div class="text-xl font-bold text-gray-800">
+          <div class="font-mono text-xl font-medium tabular text-parchment-text">
             {{ transaction?.fromAmount | number : "1.2-2" : "pt-BR" }}
           </div>
         </div>
 
         <img
           src="assets/icon/arrow-small-right.svg"
-          alt="Arrow Small Right"
-          class="w-8 h-8"
+          alt="Para"
+          class="w-5 h-5 opacity-60"
         />
 
         <div class="text-center">
-          <div class="text-xs text-gray-400 mb-1">
+          <div class="text-xs text-parchment-muted mb-1">
             {{ transaction?.toCurrency | formatCurrencyName }}
           </div>
-          <div class="text-xl font-bold text-green-600">
+          <div class="font-mono text-xl font-medium tabular text-brass-600">
             {{ transaction?.toAmount | number : "1.2-2" : "pt-BR" }}
           </div>
         </div>
       </div>
     </div>
 
-    <div class="space-y-4">
-      <h4 class="text-lg font-semibold text-gray-800 border-b pb-2">
-        Informações Detalhadas
-      </h4>
-
-      <div class="grid grid-cols-1 gap-4">
-        <div
-          class="flex justify-between items-center p-3 bg-gray-50 rounded-lg"
-        >
-          <div class="flex items-center">
-            <img
-              src="assets/icon/calculator.svg"
-              alt="Calculator"
-              class="w-4 h-4 mr-1"
-            />
-            <span class="text-gray-700 font-medium">Taxa de Conversão:</span>
-          </div>
-          <span class="font-bold text-gray-900">
-            {{ transaction?.rate | number : "1.2-2" }}
-          </span>
+    <div class="border-t border-black/[0.08] pt-4 space-y-2">
+      <div class="flex justify-between items-center py-2">
+        <div class="flex items-center gap-2 text-sm text-parchment-secondary">
+          <img src="assets/icon/calculator.svg" alt="" class="w-4 h-4 opacity-70" />
+          <span>Taxa de conversão</span>
         </div>
+        <span class="font-mono text-sm font-medium tabular text-parchment-text">
+          {{ transaction?.rate | number : "1.2-2" }}
+        </span>
+      </div>
 
-        <div
-          class="flex justify-between items-center p-3 bg-gray-50 rounded-lg"
-        >
-          <div class="flex items-center">
-            <img src="assets/icon/clock.svg" alt="Clock" class="w-4 h-4 mr-1" />
-            <span class="text-gray-700 font-medium">Data e Hora:</span>
-          </div>
-          <span class="font-bold text-gray-900">
-            {{ transaction?.timestamp | date : "dd/MM/yyyy HH:mm" }}
-
-          </span>
+      <div class="flex justify-between items-center py-2 border-t border-black/[0.06]">
+        <div class="flex items-center gap-2 text-sm text-parchment-secondary">
+          <img src="assets/icon/clock.svg" alt="" class="w-4 h-4 opacity-70" />
+          <span>Data e hora</span>
         </div>
+        <span class="font-mono text-sm font-medium tabular text-parchment-text">
+          {{ transaction?.timestamp | date : "dd/MM/yyyy HH:mm" }}
+        </span>
       </div>
     </div>
   </div>
 
-  <div class="px-6 py-4 bg-gray-50 border-t flex justify-end items-center">
-    <button (click)="handleClose()" class="btn-primary px-6 py-2">
+  <div class="px-6 py-4 bg-parchment-raised border-t border-black/[0.08] flex justify-end">
+    <button type="button" (click)="handleClose()" class="btn-primary">
       Fechar
     </button>
   </div>

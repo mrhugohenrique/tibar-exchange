@@ -1,57 +1,53 @@
-<div class="bg-white rounded-xl card-shadow p-8">
+<div class="ledger-card p-6 sm:p-8">
   <div
-    class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4"
+    class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4 pb-6 border-b border-black/[0.08]"
   >
-    <div class="flex items-start md:items-center">
-      <div>
-        <h2 class="text-xl md:text-2xl font-bold text-gray-800">
-          Conversão de Moedas
-        </h2>
-        <p class="text-gray-600 text-sm md:text-base">
-          Converta entre Ouro Real e Tibar
-        </p>
-      </div>
+    <div>
+      <h2 class="text-xl font-medium text-parchment-text">
+        Conversão de moedas
+      </h2>
+      <p class="text-sm text-parchment-secondary mt-0.5">
+        Converta valores entre Ouro Real e Tibar pela cotação vigente
+      </p>
     </div>
 
-    <div class="text-left md:text-right">
-      <div class="flex items-center justify-start md:justify-end mb-2">
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-2 px-3 h-10 rounded-lg bg-parchment-raised border border-black/[0.08]">
         <img
           src="assets/icon/chart-line-up.svg"
-          alt="Chart Line Up"
-          class="w-4 h-4 mr-2"
+          alt="Cotação"
+          class="w-4 h-4 opacity-70"
         />
-        <span class="text-sm text-gray-500">Taxa Atual</span>
-      </div>
-
-      <div class="bg-gray-50 px-3 py-2 rounded-lg mb-3 border border-gray-200">
-        <div class="text-lg font-bold text-gray-800 font-mono">
+        <span class="text-xs text-parchment-secondary">Taxa atual</span>
+        <span class="font-mono text-sm font-medium tabular text-parchment-text">
           1 = {{ currentRate()?.rate || 0 | number : "1.2-2" }}
-        </div>
+        </span>
       </div>
 
       <button
+        type="button"
         (click)="handleOpenUpdateRateModal()"
-        class="inline-flex items-center text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors hover:bg-primary-50 px-2 py-1 rounded-md"
+        class="btn-secondary"
       >
-        <img src="assets/icon/refresh.svg" alt="Refresh" class="w-4 h-4 mr-1" />
-        Atualizar Taxa
+        <img src="assets/icon/refresh.svg" alt="Atualizar" class="w-4 h-4 opacity-75" />
+        <span>Atualizar taxa</span>
       </button>
     </div>
   </div>
 
   <div class="space-y-6">
-    <div class="flex flex-col md:flex-row items-start md:items-end gap-4">
-      <div class="flex-1 w-full">
+    <div class="flex flex-col md:flex-row items-stretch md:items-end gap-4">
+      <div class="flex-1">
         <label
           for="fromCurrency"
-          class="block text-sm font-medium text-gray-800 mb-2"
+          class="block text-xs font-medium text-parchment-secondary mb-1.5"
         >
-          Moeda de Origem
+          Moeda de origem
         </label>
         <select
           id="fromCurrency"
           [formControl]="conversionForm.controls.fromCurrency"
-          class="input-field w-full"
+          class="input-field"
         >
           <option
             *ngFor="let option of currenciesOptions()"
@@ -66,32 +62,32 @@
         <button
           type="button"
           (click)="handleSwapCurrencies()"
-          class="h-[42px] w-[42px] flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="h-10 w-10 flex items-center justify-center rounded-lg bg-parchment-raised border border-black/[0.1] hover:bg-[#e5ddd0] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
           [disabled]="
             conversionForm.controls.fromCurrency.value ===
             conversionForm.controls.toCurrency.value
           "
-          title="Trocar moedas"
+          title="Inverter moedas"
         >
           <img
             src="assets/icon/exchange-alt.svg"
-            alt="Exchange Alt"
-            class="w-6 h-6"
+            alt="Inverter moedas"
+            class="w-4 h-4 opacity-80"
           />
         </button>
       </div>
 
-      <div class="flex-1 w-full">
+      <div class="flex-1">
         <label
           for="toCurrency"
-          class="block text-sm font-medium text-gray-800 mb-2"
+          class="block text-xs font-medium text-parchment-secondary mb-1.5"
         >
-          Moeda de Destino
+          Moeda de destino
         </label>
         <select
           id="toCurrency"
           [formControl]="conversionForm.controls.toCurrency"
-          class="input-field w-full"
+          class="input-field"
         >
           <option
             *ngFor="let option of currenciesOptions()"
@@ -104,43 +100,41 @@
     </div>
 
     <div>
-      <div class="flex-1">
-        <label
-          for="amount"
-          class="block text-sm font-medium text-gray-800 mb-2"
-        >
-          {{
-            "Valor em " +
-              (conversionForm.controls.fromCurrency.value || CURRENCY.OURO_REAL
-                | formatCurrencyName)
-          }}
-        </label>
-        <input
-          id="amount"
-          type="text"
-          NumericDecimal
-          [formControl]="conversionForm.controls.amount"
-          class="input-field w-full"
-          placeholder="1000.00"
-          maxlength="10"
-        />
-      </div>
+      <label
+        for="amount"
+        class="block text-xs font-medium text-parchment-secondary mb-1.5"
+      >
+        {{
+          "Valor em " +
+            (conversionForm.controls.fromCurrency.value || CURRENCY.OURO_REAL
+              | formatCurrencyName)
+        }}
+      </label>
+      <input
+        id="amount"
+        type="text"
+        NumericDecimal
+        [formControl]="conversionForm.controls.amount"
+        class="input-field font-mono tabular"
+        placeholder="1000.00"
+        maxlength="10"
+      />
 
       <div
         *ngIf="
           conversionForm.controls.amount.invalid &&
           conversionForm.controls.amount.touched
         "
-        class="mt-1 text-sm text-red-600"
+        class="mt-1.5 text-xs text-red-600"
       >
         <span *ngIf="conversionForm.controls.amount.hasError('required')">
-          O valor é obrigatório
+          Informe o valor
         </span>
         <span *ngIf="conversionForm.controls.amount.hasError('min')">
           O valor deve ser maior que zero
         </span>
         <span *ngIf="conversionForm.controls.amount.hasError('max')">
-          O valor não pode exceder 9.999,99
+          O valor máximo é 9.999,99
         </span>
         <span *ngIf="conversionForm.controls.amount.hasError('pattern')">
           Formato de valor inválido
@@ -150,52 +144,50 @@
 
     <div
       *ngIf="conversionResult()"
-      class="bg-gradient-to-r from-primary-50 to-success-50 p-6 rounded-lg border border-primary-200"
+      class="bg-parchment-raised p-6 rounded-xl border border-black/[0.08]"
     >
-      <div class="text-center mb-6">
-        <div class="text-sm text-gray-500 mb-3">Resultado da Conversão</div>
+      <div class="text-xs font-medium text-parchment-secondary mb-4 text-center">
+        Resultado da conversão
+      </div>
 
-        <div class="flex items-center justify-center space-x-4">
-          <div class="text-center">
-            <div class="text-xs text-gray-400 mb-1">
-              {{ conversionResult()?.fromCurrency | formatCurrencyName }}
-            </div>
-            <div class="text-2xl font-bold text-gray-800">
-              {{ conversionResult()?.fromAmount | number : "1.2-2" : "pt-BR" }}
-            </div>
+      <div class="flex items-center justify-center gap-6">
+        <div class="text-center">
+          <div class="text-xs text-parchment-muted mb-1">
+            {{ conversionResult()?.fromCurrency | formatCurrencyName }}
           </div>
-
-          <div class="text-gray-400">
-            <img
-              src="assets/icon/arrow-small-right.svg"
-              alt="Arrow Small Right"
-              class="w-6 h-6"
-            />
+          <div class="font-mono text-2xl font-medium tabular text-parchment-text">
+            {{ conversionResult()?.fromAmount | number : "1.2-2" : "pt-BR" }}
           </div>
+        </div>
 
-          <div class="text-center">
-            <div class="text-xs text-gray-400 mb-1">
-              {{ conversionResult()?.toCurrency | formatCurrencyName }}
-            </div>
-            <div class="text-2xl font-bold text-green-600">
-              {{ conversionResult()?.toAmount | number : "1.2-2" : "pt-BR" }}
-            </div>
+        <img
+          src="assets/icon/arrow-small-right.svg"
+          alt="Para"
+          class="w-5 h-5 opacity-60"
+        />
+
+        <div class="text-center">
+          <div class="text-xs text-parchment-muted mb-1">
+            {{ conversionResult()?.toCurrency | formatCurrencyName }}
+          </div>
+          <div class="font-mono text-2xl font-medium tabular text-brass-600">
+            {{ conversionResult()?.toAmount | number : "1.2-2" : "pt-BR" }}
           </div>
         </div>
       </div>
     </div>
 
-    <div class="flex justify-center">
+    <div class="flex justify-end pt-2">
       <button
         (click)="handleConvert()"
         [disabled]="conversionForm.invalid || loading()"
-        class="btn-primary px-8 py-3 text-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+        class="btn-primary h-11 px-6 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <div
           *ngIf="loading()"
-          class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"
+          class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"
         ></div>
-        <span>{{ loading() ? "Convertendo..." : "Converter Moeda" }}</span>
+        <span>{{ loading() ? "Convertendo" : "Converter moeda" }}</span>
       </button>
     </div>
   </div>

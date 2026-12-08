@@ -1,170 +1,170 @@
-<div
-  class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
->
+<div class="bg-parchment-card rounded-xl border border-black/[0.08] overflow-hidden">
   <div class="hidden md:block">
     <table class="w-full">
-      <thead style="background-color: #415d87">
+      <thead class="bg-parchment-raised border-b border-black/[0.08]">
         <tr>
           @for (column of mergedConfig.columns; track column.key) {
-          <th class="font-medium text-white px-4 py-3 text-sm">
-            <div class="flex items-center space-x-1">
-              <span>{{ column.label }}</span>
-            </div>
-          </th>
+            <th class="font-medium text-left text-parchment-secondary px-4 py-3 text-xs">
+              {{ column.label }}
+            </th>
           }
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody class="divide-y divide-black/[0.06]">
         @for (item of mergedConfig.data; track trackByIndex($index)) {
-        <tr
-          (click)="onRowClickHandler(item)"
-          class="hover:bg-gray-50 cursor-pointer transition-colors"
-        >
-          @for (column of mergedConfig.columns; track column.key) {
-          <td class="px-4 py-3 text-sm">
-            @switch (column.type) { @case ('number') {
-            <span class="font-medium text-gray-900">
-              {{ getCellValue(item, column) | number }}
-            </span>
-            } @case ('date') {
-            <span class="text-gray-700">
-              {{ getCellValue(item, column) | date : "dd/MM/yyyy HH:mm" }}
-            </span>
-            } @case ('currency') {
-            <span class="font-medium text-gray-900">
-              {{ getCellValue(item, column) | currency : "BRL" }}
-            </span>
-            } @default {
-            <span class="text-gray-700">
-              {{ getCellValue(item, column) }}
-            </span>
-            } }
-          </td>
-          }
-        </tr>
+          <tr
+            (click)="onRowClickHandler(item)"
+            class="hover:bg-parchment-raised/60 cursor-pointer transition-colors duration-150"
+          >
+            @for (column of mergedConfig.columns; track column.key) {
+              <td class="px-4 py-3 text-sm">
+                @switch (column.type) {
+                  @case ('number') {
+                    <span class="font-mono font-medium tabular text-parchment-text">
+                      {{ getCellValue(item, column) | number }}
+                    </span>
+                  }
+                  @case ('date') {
+                    <span class="font-mono text-xs tabular text-parchment-secondary">
+                      {{ getCellValue(item, column) | date : "dd/MM/yyyy HH:mm" }}
+                    </span>
+                  }
+                  @case ('currency') {
+                    <span class="font-mono font-medium tabular text-parchment-text">
+                      {{ getCellValue(item, column) | currency : "BRL" }}
+                    </span>
+                  }
+                  @default {
+                    <span class="text-parchment-text">
+                      {{ getCellValue(item, column) }}
+                    </span>
+                  }
+                }
+              </td>
+            }
+          </tr>
         }
       </tbody>
     </table>
   </div>
-  <div class="md:hidden">
+
+  <div class="md:hidden divide-y divide-black/[0.06]">
     @for (item of mergedConfig.data; track trackByIndex($index)) {
-    <div
-      (click)="onRowClickHandler(item)"
-      class="p-4 border-b border-gray-100 last:border-b-0 active:bg-gray-50 transition-colors"
-    >
-      <div class="space-y-2">
-        @for (column of mergedConfig.columns; track column.key) {
-        <div class="flex justify-between items-center">
-          <span class="text-sm font-medium text-gray-500"
-            >{{ column.label }}:</span
-          >
-          <span class="text-sm text-gray-900">
-            @switch (column.type) { @case ('number') {
-            <span>{{ getCellValue(item, column) | number }}</span>
-            } @case ('date') {
-            <span>{{
-              getCellValue(item, column) | date : "dd/MM/yyyy HH:mm"
-            }}</span>
-            } @case ('currency') {
-            <span>{{ getCellValue(item, column) | currency : "BRL" }}</span>
-            } @default {
-            <span>{{ getCellValue(item, column) }}</span>
-            } }
-          </span>
-        </div>
-        }
-      </div>
-    </div>
-    }
-  </div>
-  @if ( mergedConfig.data.length === 0) {
-  <div class="text-center py-16">
-    <img
-      src="assets/icon/document.svg"
-      alt="empty"
-      class="w-12 h-12 text-gray-300 mx-auto mb-3"
-    />
-    <h3 class="text-base font-medium text-gray-900 mb-1">
-      Nenhum item encontrado
-    </h3>
-  </div>
-  } @if ( mergedConfig.data.length > 0) {
-  <div class="px-6 py-4 border-t border-gray-200">
-    <div class="hidden sm:flex items-center justify-between">
-      <div class="text-sm text-gray-700">
-        Mostrando {{ getStartIndex() }} a {{ getEndIndex() }} de
-        {{ mergedConfig.pagination.totalItems }} itens
-      </div>
-
-      <div class="flex items-center space-x-1">
-        <button
-          (click)="goToPage(mergedConfig.pagination.page - 1)"
-          [disabled]="mergedConfig.pagination.page <= 1"
-          class="px-3 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          Anterior
-        </button>
-
-        <div class="flex items-center space-x-1">
-          @for (page of getPageNumbers(); track page) {
-          <button
-            (click)="goToPage(page)"
-            [class]="
-              page === mergedConfig.pagination.page
-                ? 'bg-blue-500 text-white'
-                : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-            "
-            class="px-3 py-2 text-sm rounded-lg transition-colors"
-          >
-            {{ page }}
-          </button>
+      <div
+        (click)="onRowClickHandler(item)"
+        class="p-4 active:bg-parchment-raised/60 transition-colors duration-150 cursor-pointer"
+      >
+        <div class="space-y-2">
+          @for (column of mergedConfig.columns; track column.key) {
+            <div class="flex justify-between items-center gap-4">
+              <span class="text-xs font-medium text-parchment-muted">{{ column.label }}</span>
+              <span class="text-sm text-parchment-text">
+                @switch (column.type) {
+                  @case ('number') {
+                    <span class="font-mono tabular">{{ getCellValue(item, column) | number }}</span>
+                  }
+                  @case ('date') {
+                    <span class="font-mono text-xs tabular">{{ getCellValue(item, column) | date : "dd/MM/yyyy HH:mm" }}</span>
+                  }
+                  @case ('currency') {
+                    <span class="font-mono tabular">{{ getCellValue(item, column) | currency : "BRL" }}</span>
+                  }
+                  @default {
+                    <span>{{ getCellValue(item, column) }}</span>
+                  }
+                }
+              </span>
+            </div>
           }
         </div>
-
-        <button
-          (click)="goToPage(mergedConfig.pagination.page + 1)"
-          [disabled]="
-            mergedConfig.pagination.page >= mergedConfig.pagination.totalPages
-          "
-          class="px-3 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          Próxima
-        </button>
       </div>
-    </div>
-
-    <div class="sm:hidden">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs text-gray-600">
-          Página {{ mergedConfig.pagination.page }} de
-          {{ mergedConfig.pagination.totalPages }}
-        </span>
-        <span class="text-xs text-gray-500">
-          {{ mergedConfig.pagination.totalItems }} total
-        </span>
-      </div>
-
-      <div class="flex space-x-2">
-        <button
-          (click)="goToPage(mergedConfig.pagination.page - 1)"
-          [disabled]="mergedConfig.pagination.page <= 1"
-          class="flex-1 py-2 px-3 text-xs bg-white border rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          style="color: #415d87; border-color: #415d87"
-        >
-          ← Anterior
-        </button>
-        <button
-          (click)="goToPage(mergedConfig.pagination.page + 1)"
-          [disabled]="
-            mergedConfig.pagination.page >= mergedConfig.pagination.totalPages
-          "
-          class="flex-1 py-2 px-3 text-xs bg-white border rounded-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-          style="color: #415d87; border-color: #415d87"
-        >
-          Próxima →
-        </button>
-      </div>
-    </div>
+    }
   </div>
+
+  @if (mergedConfig.data.length === 0) {
+    <div class="text-center py-12 px-4">
+      <img
+        src="assets/icon/document.svg"
+        alt="Sem registros"
+        class="w-8 h-8 opacity-35 mx-auto mb-3"
+      />
+      <h3 class="text-sm font-medium text-parchment-text">
+        Nenhum registro encontrado
+      </h3>
+    </div>
+  }
+
+  @if (mergedConfig.data.length > 0) {
+    <div class="px-4 py-3 border-t border-black/[0.08]">
+      <div class="hidden sm:flex items-center justify-between">
+        <div class="font-mono text-xs tabular text-parchment-muted">
+          Mostrando {{ getStartIndex() }} a {{ getEndIndex() }} de
+          {{ mergedConfig.pagination.totalItems }} itens
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            (click)="goToPage(mergedConfig.pagination.page - 1)"
+            [disabled]="mergedConfig.pagination.page <= 1"
+            class="h-8 px-3 text-xs font-medium bg-parchment-raised hover:bg-[#e5ddd0] text-parchment-text rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150"
+          >
+            Anterior
+          </button>
+
+          <div class="flex items-center gap-1">
+            @for (page of getPageNumbers(); track page) {
+              <button
+                type="button"
+                (click)="goToPage(page)"
+                [class]="
+                  page === mergedConfig.pagination.page
+                    ? 'bg-royal-500 text-white'
+                    : 'bg-parchment-raised hover:bg-[#e5ddd0] text-parchment-secondary'
+                "
+                class="h-8 min-w-[32px] px-2 font-mono text-xs tabular rounded-md transition-colors duration-150"
+              >
+                {{ page }}
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            (click)="goToPage(mergedConfig.pagination.page + 1)"
+            [disabled]="mergedConfig.pagination.page >= mergedConfig.pagination.totalPages"
+            class="h-8 px-3 text-xs font-medium bg-parchment-raised hover:bg-[#e5ddd0] text-parchment-text rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150"
+          >
+            Próxima
+          </button>
+        </div>
+      </div>
+
+      <div class="sm:hidden">
+        <div class="flex items-center justify-between mb-2 font-mono text-xs tabular text-parchment-muted">
+          <span>Página {{ mergedConfig.pagination.page }} de {{ mergedConfig.pagination.totalPages }}</span>
+          <span>{{ mergedConfig.pagination.totalItems }} itens</span>
+        </div>
+
+        <div class="flex gap-2">
+          <button
+            type="button"
+            (click)="goToPage(mergedConfig.pagination.page - 1)"
+            [disabled]="mergedConfig.pagination.page <= 1"
+            class="flex-1 h-8 px-3 text-xs bg-parchment-raised border border-black/[0.1] rounded-md text-parchment-text disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Anterior
+          </button>
+          <button
+            type="button"
+            (click)="goToPage(mergedConfig.pagination.page + 1)"
+            [disabled]="mergedConfig.pagination.page >= mergedConfig.pagination.totalPages"
+            class="flex-1 h-8 px-3 text-xs bg-parchment-raised border border-black/[0.1] rounded-md text-parchment-text disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Próxima
+          </button>
+        </div>
+      </div>
+    </div>
   }
 </div>

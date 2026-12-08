@@ -1,23 +1,27 @@
-<div class="min-h-screen bg-gradient-to-br from-primary-50 via-white to-success-50">
+<div class="min-h-screen bg-parchment-bg text-parchment-text">
   <app-loading></app-loading>
   <app-header></app-header>
 
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-1">
-      <div class="flex space-x-1">
-        <a routerLink="/conversao" routerLinkActive="bg-primary-500 text-white hover:bg-primary-900"
-          class="flex-1 flex items-center justify-center px-4 py-3 text-sm font-medium rounded-md transition-colors hover:bg-primary-100">
-          Conversão de Moedas
-        </a>
-        <a routerLink="/relatorios" routerLinkActive="bg-primary-500 text-white hover:bg-primary-900"
-          class="flex-1 flex items-center justify-center px-4 py-3 text-sm font-medium rounded-md transition-colors hover:bg-primary-100">
-          Relatórios
-        </a>
-      </div>
+  <nav class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="inline-flex bg-parchment-raised border border-black/[0.08] rounded-lg p-1 gap-1">
+      <a
+        routerLink="/conversao"
+        routerLinkActive="bg-parchment-card text-parchment-text shadow-sm"
+        class="h-8 px-4 inline-flex items-center justify-center text-sm font-medium text-parchment-secondary hover:text-parchment-text rounded-md transition-colors duration-150"
+      >
+        Conversão de moedas
+      </a>
+      <a
+        routerLink="/relatorios"
+        routerLinkActive="bg-parchment-card text-parchment-text shadow-sm"
+        class="h-8 px-4 inline-flex items-center justify-center text-sm font-medium text-parchment-secondary hover:text-parchment-text rounded-md transition-colors duration-150"
+      >
+        Relatórios
+      </a>
     </div>
   </nav>
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
     <router-outlet></router-outlet>
   </main>
-
 </div>
